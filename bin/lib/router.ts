@@ -41,8 +41,7 @@ function isNonEmptyString(value: unknown): value is string {
 }
 
 function isSortedUniqueNonEmptyStrings(value: unknown): value is string[] {
-  if (!Array.isArray(value) || value.length === 0) return false;
-  if (!value.every(isNonEmptyString)) return false;
+  if (!Array.isArray(value) || !value.every(isNonEmptyString)) return false;
   return value.every((entry, idx) => idx === 0 || value[idx - 1].localeCompare(entry) < 0);
 }
 

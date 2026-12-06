@@ -746,7 +746,7 @@ export type SingleCallProviderSpec = {
   buildBody: (artifact: CompiledContextArtifact, config: ApiAdapterEntry, streaming: boolean) => string;
   onStreamFrame: (dataStr: string, state: StreamAccumulatorState, onDelta: (text: string) => void) => StreamEventAction;
   parseBuffered: (data: unknown, start: number, status: number) => ApiCallResult;
-  codeModeDriver: CodeModeProviderDriver;
+  getCodeModeDriver: () => CodeModeProviderDriver;
 };
 
 export async function executeSingleProviderCall(
@@ -758,7 +758,7 @@ export async function executeSingleProviderCall(
   codeModeOptions?: CodeModeOptions
 ): Promise<ApiCallResult> {
   if ((config.code_mode || codeModeOptions) && !onDelta) {
-    return executeCodeModeLoop(spec.codeModeDriver, artifact, config, fetcher, codeModeOptions);
+    return executeCodeModeLoop(spec.getCodeModeDriver(), artifact, config, fetcher, codeModeOptions);
   }
   const apiKey = process.env[spec.envVar];
   if (!apiKey) {

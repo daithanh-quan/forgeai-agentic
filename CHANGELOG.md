@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+## 3.20.0 — 2026-12-06
+
+### Bounded Code Mode sandbox for MCP & API adapters
+
+- Add `executeCodeMode` (`bin/lib/code-mode.ts`), a bounded JavaScript VM
+  sandbox (`codeGeneration: { strings: false, wasm: false }`) with configurable
+  timeout (`100`–`30000` ms), output size caps, sandbox-escape protection,
+  explicit `return` and expression-at-end support, and enforced `readScope` /
+  `writeScope` / `.ai/` harness boundaries.
+- Expose a typed `forgeai` global API inside the sandbox (`try`, `context`,
+  `expandContext`, `checkQuality`, `diagnostics`, `graph`, `symbols`,
+  `callers`, `runCheck`, `writeScope`, `readScope`, `changedFiles`,
+  `readScopedFile`, `writeFile`, `editFile`) so agents can chain and filter
+  multiple ForgeAI operations in a single turn.
+- Add the `forgeai_code` tool to the MCP server (`forgeai-init mcp`) and update
+  `README.md`, `templates/AGENTS.md`, and `templates/CLAUDE.md` to recommend
+  `forgeai_code` for multi-step investigation.
+- Add multi-provider Code Mode tool-use loops (`bin/lib/api-adapters/code-mode-loop.ts`)
+  for Anthropic (`tool_use`), OpenAI (`tool_calls`), and Gemini (`functionCall`),
+  enabled via `code_mode` / `max_tool_rounds` in `.ai/api-adapters.json` or the
+  `--code-mode` CLI flag on `task` and `--route`.
+- Record Code Mode telemetry (`code_mode`, `tool_rounds`, `sandbox_operations`)
+  in run records (`bin/lib/run-record.ts`) and emit `code_mode_step` events for
+  the Ink terminal UI monitor (`bin/ui/reducer.ts`).
+- Refactor touched router, task, API adapter, run-record, and UI reducer modules
+  to satisfy ForgeAI cyclomatic complexity (`< 10`) and structural duplication
+  (`< 0.8`) gates; fix empty `context_exclusions.profiles` / `include_globs`
+  artifact validation in `router.ts` and lazy provider driver resolution across
+  API adapters to prevent circular ESM TDZ initialization errors.
+
 ## 3.19.0 — 2026-11-23
 
 ### Concurrent session locking (Phase 17)

@@ -112,7 +112,7 @@ const OPENAI_SPEC: SingleCallProviderSpec = {
   buildBody: buildOpenAIBody,
   onStreamFrame: handleOpenAISseFrame,
   parseBuffered: parseOpenAIBuffered,
-  codeModeDriver: OPENAI_DRIVER
+  getCodeModeDriver: () => OPENAI_DRIVER
 };
 
 export async function callOpenAI(

@@ -122,7 +122,7 @@ const ANTHROPIC_SPEC: SingleCallProviderSpec = {
     }),
   onStreamFrame: handleAnthropicSseFrame,
   parseBuffered: parseAnthropicBuffered,
-  codeModeDriver: ANTHROPIC_DRIVER
+  getCodeModeDriver: () => ANTHROPIC_DRIVER
 };
 
 export async function callAnthropic(

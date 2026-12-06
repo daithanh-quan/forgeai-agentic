@@ -102,7 +102,7 @@ const GEMINI_SPEC: SingleCallProviderSpec = {
   buildBody: (artifact, config) => buildGeminiBody(artifact, config),
   onStreamFrame: handleGeminiSseFrame,
   parseBuffered: parseGeminiBuffered,
-  codeModeDriver: GEMINI_DRIVER
+  getCodeModeDriver: () => GEMINI_DRIVER
 };
 
 export async function callGemini(
