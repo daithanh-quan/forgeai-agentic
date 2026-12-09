@@ -332,7 +332,7 @@ rate on your own tasks before automating execution.
 | `--refresh-codegraph` | Rebuild the dependency graph |
 | `--compile-context` | Create a bounded context artifact |
 | `--route` | Send an artifact to a configured model adapter |
-| `--watch` | Start the Ink terminal monitor |
+| `--watch` | Start the terminal orchestration monitor |
 | `--check` | Validate the installed harness |
 | `--check-all` | Run all local ForgeAI gates |
 | `--check-sessions [--recover-stale]` | Validate active sessions and concurrent locks for overlapping write scopes or stale leases |
