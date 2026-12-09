@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 3.20.1 — 2026-12-09
+
+### Remove Ink/React dependencies for faster CLI & MCP startup
+
+- Replace the Ink/React terminal monitor (`bin/lib/watch.tsx` and `bin/ui/*.tsx`)
+  with a zero-dependency Node.js monitor (`bin/lib/watch.ts`) reusing the
+  existing FIFO pipe reader (`bin/ui/pipe.ts`) and event reducer
+  (`bin/ui/reducer.ts`).
+- Remove `ink`, `react`, and `@types/react` from `package.json` (cutting 42
+  transitive packages so runtime dependencies contain only `@babel/parser`) and
+  remove JSX compiler settings from `tsconfig.json` / `tsconfig.build.json`.
+- Significantly reduce cold install size and MCP server (`forgeai-init mcp`)
+  startup latency.
+
 ## 3.20.0 — 2026-12-06
 
 ### Bounded Code Mode sandbox for MCP & API adapters

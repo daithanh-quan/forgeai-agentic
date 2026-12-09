@@ -7,5 +7,5 @@
     "declaration": false,
     "sourceMap": false
   },
-  "include": ["bin/**/*.ts", "bin/**/*.tsx"]
+  "include": ["bin/**/*.ts"]
 }

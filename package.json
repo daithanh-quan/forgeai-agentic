@@ -1,6 +1,6 @@
 {
   "name": "forgeai-agentic-init",
-  "version": "3.20.0",
+  "version": "3.20.1",
   "description": "Deterministic code context compiler, MCP server, and AI guardrails for agentic coding workflows.",
   "type": "module",
   "bin": {
@@ -58,13 +58,10 @@
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
-    "@types/react": "^19.2.17",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@babel/parser": "^7.29.7",
-    "ink": "^6.8.0",
-    "react": "^19.2.7"
+    "@babel/parser": "^7.29.7"
   }
 }
