@@ -1,6 +1,6 @@
 {
   "name": "forgeai-agentic-init",
-  "version": "3.20.1",
+  "version": "3.20.2",
   "description": "Deterministic code context compiler, MCP server, and AI guardrails for agentic coding workflows.",
   "type": "module",
   "bin": {
@@ -10,8 +10,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
-    "test": "npm run typecheck && npm run build && node --import tsx --test test/*.test.ts",
-    "evaluate:context": "npm run --silent build && node --import tsx scripts/evaluate-context.ts",
+    "test": "npm run typecheck && npm run build && node --import ./scripts/ts-loader.mjs --test test/*.test.ts",
+    "evaluate:context": "npm run --silent build && node --import ./scripts/ts-loader.mjs scripts/evaluate-context.ts",
     "prepublishOnly": "npm test"
   },
   "files": [
@@ -58,10 +58,6 @@
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
-    "tsx": "^4.22.4",
     "typescript": "^6.0.3"
-  },
-  "dependencies": {
-    "@babel/parser": "^7.29.7"
   }
 }

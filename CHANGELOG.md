@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 3.20.2 — 2026-12-11
+
+### Zero runtime dependencies (remove `@babel/parser` and `tsx`)
+
+- Replace `@babel/parser` in `bin/lib/source-analysis.ts` with a zero-dependency
+  JS/TS lexer and top-level scanner supporting static/dynamic/`require`/TS
+  import-equals, exports (including destructuring), top-level declarations,
+  class member names, signatures, `it`/`test` blocks, and balanced delimiter
+  validation.
+- Replace `tsx` in test and evaluation scripts with a lightweight Node.js
+  `registerHooks` loader (`scripts/ts-loader.mjs`) using native TypeScript type
+  stripping.
+- Remove `@babel/parser` and `tsx` from `package.json` (0 runtime dependencies;
+  only `typescript` and `@types/node` remain in `devDependencies`).
+- Add unit tests covering the custom JS/TS analyzer (`test/source-analysis.test.ts`).
+
 ## 3.20.1 — 2026-12-09
 
 ### Remove Ink/React dependencies for faster CLI & MCP startup
