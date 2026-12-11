@@ -24,7 +24,7 @@ export type HarnessManifest = {
 };
 
 export const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tsxLoader = pathToFileURL(path.join(projectRoot, 'node_modules', 'tsx', 'dist', 'loader.mjs')).href;
+const tsLoader = pathToFileURL(path.join(projectRoot, 'scripts', 'ts-loader.mjs')).href;
 
 export const cli = path.join(projectRoot, 'bin/forgeai-init.ts');
 
@@ -33,7 +33,7 @@ export function parseRouterPayload(output: string): RouterPayload {
 }
 
 export function runTs(file: string, args: string[], options: Parameters<typeof execFileSync>[2] = {}): string {
-  return execFileSync(process.execPath, ['--import', tsxLoader, file, ...args], {
+  return execFileSync(process.execPath, ['--import', tsLoader, file, ...args], {
     stdio: ['ignore', 'pipe', 'pipe'],
     ...options,
     encoding: 'utf8'
